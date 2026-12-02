@@ -10,6 +10,7 @@ version = pluginVersion
 // compatibility (2026.3.48716 -> 202600348716), while the major form supports
 // the whole 2026.3.x line.
 def versionParts = mcreatorVersion.split('\\.')
+def mcreatorRelease = versionParts[0] + '.' + versionParts[1]
 def majorVersion = (versionParts[0] + versionParts[1].padLeft(3, '0')).toLong()
 def supportedVersion = versionParts.length > 2
         ? (majorVersion.toString() + versionParts[2].padLeft(5, '0')).toLong()
@@ -19,7 +20,7 @@ def workspaceRoot = rootDir.parentFile
 def pluginInstallDir = new File(workspaceRoot, "apps/${mcreatorAppDir}/plugins")
 def qaArchiveDir = new File(
         'B:/QA/Documents/\u6211\u7684\u4e16\u754cMinecraft/\u521b\u5efa\u7684Mcreator\u63d2\u4ef6',
-        mcreatorVersion
+        mcreatorRelease
 )
 
 java {
