@@ -10,7 +10,7 @@ the complete `2026.3.x` line.
 | --- | --- |
 | Plugin id | `generator-forge-1.12.2` |
 | Generator id | `forge-1.12.2` |
-| Plugin version | `2026.3-1.0.51.120-beta` |
+| Plugin version | `2026.3-1.0.51.121-beta` |
 | Minecraft / Forge | `1.12.2` / `14.23.5.2864` (declared compatible `2847`–`2864`) |
 | Gradle for generated mods | Gradle 9.9.2 + RetroFuturaGradle 2.0.6 |
 | Java for generated Gradle / MCreator | 25 (bundled MCreator JDK) |
@@ -18,11 +18,12 @@ the complete `2026.3.x` line.
 | Java toolchain for the mod | 8 |
 | License | CC BY 4.0 (see `LICENSE`) |
 
-Current snapshot: `2026.3-1.0.51.120-beta`. This release targets MCreator 2026.3
+Current snapshot: `2026.3-1.0.51.121-beta`. This release targets MCreator 2026.3
 stable build `2026.3.48716`, supports the `2026.3.x` line, updates the plugin
-and generated-workspace Gradle wrappers to 9.9.2, marks the generator `stable`,
-and aligns the plugin metadata and license with the project data table. It
-includes the generator
+and generated-workspace Gradle wrappers to 9.9.2, and aligns the plugin
+metadata and license with the project data table. The generator itself remains
+`status: dev`; the target platform is stable, but the generator is not being
+declared stable in this round. It includes the generator
 foundation, creative tabs, items, recipes, blocks, plants, fluids, tools,
 armor, enchantments, attributes, item extensions, native loot tables, potion
 effects/items, procedures, dimensions, biomes, custom trees, portals/igniters,
@@ -56,8 +57,9 @@ pass stops emitting tag JSON files, removes the mixin debug launch flag, and
 declares a 2847–2864 compatibility range in `mcmod.info`. The 1.0.50.118 pass
 relocates the embedded Mixin runtime to `org.spongepowered.<modid>` with Shadow
 9.2.2, so production jars do not share the global `org.spongepowered` namespace;
-the development jar keeps the original tweaker for `runClient`. The 1.0.51.120
-stable-release pass changes no generator templates.
+the development jar keeps the original tweaker for `runClient`. The
+1.0.51.120/1.0.51.121 MCreator-stable-target passes change no generator
+templates.
 The complete five-tier support matrix is in
 [SUPPORT-MATRIX.md](SUPPORT-MATRIX.md); trigger levels are in
 [TRIGGER-CLASSIFICATION.md](TRIGGER-CLASSIFICATION.md); known
@@ -449,7 +451,7 @@ plugin-branch-2026.3/
 ## Verification performed for the current snapshot
 
 1. The plugin build with Java 25 completed with `BUILD SUCCESSFUL`, producing
-   `build/dist/generator-forge-1.12.2.zip` version `2026.3-1.0.51.120-beta`.
+   `build/dist/generator-forge-1.12.2.zip` version `2026.3-1.0.51.121-beta`.
    The wrapper resolves the official Gradle 9.9.2 distribution; validation
    used Gradle 9.9.2 on Java 25.
 2. Generator validator on processed resources (YAML, mappings, FreeMarker
@@ -601,16 +603,16 @@ plugin-branch-2026.3/
     `5F9E0DCD8EFFD5247C685480E6308464E66776CAD6D4CF480BEF1FC9E1BFFB63`.
     The production jar layout was verified by archive inspection; a
     production-client launch remains for the user's real-machine test.
-37. The 1.0.51.120 stable-release build reported `VALIDATION PASSED` (82 YAML
+37. The 1.0.51.121 MCreator-stable-target build reported `VALIDATION PASSED` (82 YAML
     documents, 759 FTL templates, 144 template references) and
     `BUILD SUCCESSFUL`. The archive was installed in
     `apps/MCreator20263/plugins/generator-forge-1.12.2.zip`; source and
     installed SHA-256 hashes match at
-    `CC06F3A647A8ED5C76CC3C68C4D8C402E2EF0771390F49BB77B4D2C2F277FF4D`
-    (472467 bytes). The same archive was copied to
-    `B:\QA\Documents\我的世界Minecraft\创建的Mcreator插件\2026.3.48716\generator-forge-1.12.2.zip`;
-    its SHA-256 also matches. The installed plugin and QA archive are therefore
-    byte-identical to the validated build output.
+    `09038A395E7DD01162078F371152343E5FF7EA8CF2DD71D054F449AB888CAF5F`
+    (472466 bytes). The QA archive copy was not performed in this restricted
+    run because the destination is outside the workspace and the required
+    permission was declined; the installed plugin matches the validated build
+    output.
 38. The exact workspace-base build chain was rebuilt with Gradle 9.9.2 on Java
     25: `BUILD SUCCESSFUL`. The production jar had
     749 entries, 569 relocated `org/spongepowered/qaenchants` classes, zero
@@ -633,7 +635,7 @@ teleport/effect flow still need real-client gameplay testing; the conversion UI
 flow also remains to be rechecked. The 1.0.50.118 Shadow relocation has been
 validated by build, archive inspection and a development-client mixin smoke
 test; a production client with a normal mod list still needs the user's
-real-machine test. The 1.0.51.120 stable release has been built and installed;
+real-machine test. The 1.0.51.121 MCreator-stable-target build has been built and installed;
 loading it in the stable MCreator GUI and the final production-client test
 remain for the user's real-machine pass.
 

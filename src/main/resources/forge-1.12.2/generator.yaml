@@ -1,5 +1,5 @@
 name: Forge for @minecraft (@buildfileversion)
-status: stable
+status: dev
 buildfileversion: 14.23.5.2864
 subversion: 1.8 # refresh generated workspaces after the Gradle 9.9.2 wrapper update
 

@@ -17,17 +17,17 @@ distribution boundary:
   declared support range is the full `2026.3.x` line.
 - The plugin and generated-workspace Gradle wrappers resolve Gradle 9.9.2.
   Generated mods still compile and run on a Java 8 toolchain.
-- The generator is marked `status: stable`, matching the official 2026.3
-  generators.
+- The generator remains `status: dev`. Targeting the stable MCreator build does
+  not imply that the generator itself is stable.
 - Plugin metadata and the root license follow the project data table. The
   plugin itself is distributed under CC BY 4.0, while the derived Apache-2.0
   material and its NOTICE remain available under `docs/`.
 - The build now installs the validated archive into the configured MCreator
   plugins directory and archives it for the local QA workflow.
-- The 1.0.51.120 build reported `VALIDATION PASSED` (82 YAML documents, 759 FTL
+- The 1.0.51.121 build reported `VALIDATION PASSED` (82 YAML documents, 759 FTL
   templates, 144 template references) and `BUILD SUCCESSFUL`. It produced a
-  472467-byte archive with SHA-256
-  `CC06F3A647A8ED5C76CC3C68C4D8C402E2EF0771390F49BB77B4D2C2F277FF4D`,
+  472466-byte archive with SHA-256
+  `09038A395E7DD01162078F371152343E5FF7EA8CF2DD71D054F449AB888CAF5F`,
   installed to `apps/MCreator20263/plugins/generator-forge-1.12.2.zip`. Both
   wrappers resolve the official Gradle 9.9.2 distribution; validation used
   Gradle 9.9.2 on Java 25.
@@ -382,8 +382,8 @@ generator, and the support matrix marks them as unavailable.
 
 1. **Batch scope.** Creative tab, item, recipe, block and preview procedure
    definitions exist in this batch, together with the Ore Dictionary bridge for
-   tags. The generator is marked `status: stable` for the 2026.3 target, but it
-   does not claim full coverage of the 2026.3 feature surface yet.
+   tags. The generator remains `status: dev` and does not claim full coverage
+   of the 2026.3 feature surface yet.
 2. **Item feature coverage.** Procedures, GUI inventories, ranged behaviour,
    custom models and the other item features listed above are unavailable and
    the corresponding editor fields are hidden.
