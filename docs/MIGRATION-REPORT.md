@@ -31,8 +31,9 @@ release therefore updates the distribution boundary:
 - Plugin metadata and the root license follow the project data table. The
   plugin itself is distributed under CC BY 4.0, while the derived Apache-2.0
   material and its NOTICE remain available under `docs/`.
-- The build now installs the validated archive into the configured MCreator
-  plugins directory and archives it for the local QA workflow.
+- The build produces only the portable archive in `build/dist`. Installing it
+  into a local MCreator tree and copying it to a QA archive are explicit manual
+  steps, so the source contains no machine-specific deployment paths.
 - The 1.0.52.122 build reported `VALIDATION PASSED` (82 YAML documents, 759 FTL
   templates, 144 template references) and `BUILD SUCCESSFUL`. It produced a
   472597-byte archive with SHA-256

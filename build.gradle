@@ -16,13 +16,6 @@ def supportedVersion = versionParts.length > 2
         ? (majorVersion.toString() + versionParts[2].padLeft(5, '0')).toLong()
         : majorVersion
 
-def workspaceRoot = rootDir.parentFile
-def pluginInstallDir = new File(workspaceRoot, "apps/${mcreatorAppDir}/plugins")
-def qaArchiveDir = new File(
-        'B:/QA/Documents/\u6211\u7684\u4e16\u754cMinecraft/\u521b\u5efa\u7684Mcreator\u63d2\u4ef6',
-        mcreatorRelease
-)
-
 java {
     toolchain {
         languageVersion = JavaLanguageVersion.of(25)
@@ -59,8 +52,8 @@ tasks.named('processResources') {
 }
 
 // The plugin archive is a zip that holds plugin.json and the generator folders.
-// The export name is intentionally fixed so that released builds always replace
-// the same file in the MCreator plugins folder.
+// The export name is intentionally fixed so distribution archives have a
+// stable name across builds.
 tasks.named('jar', Jar) {
     archiveFileName = "generator-forge-${mcVersion}.zip"
     destinationDirectory = layout.buildDirectory.dir('dist')
@@ -84,41 +77,6 @@ tasks.named('check') {
     dependsOn 'validateGenerator'
 }
 
-// Install only after validation and packaging have both completed, so a failed
-// validator never replaces a working plugin in the local MCreator installation.
-tasks.register('installPlugin', Copy) {
-    group = 'distribution'
-    description = 'Copies the plugin archive into the configured MCreator plugins folder.'
-    dependsOn tasks.named('check'), tasks.named('jar')
-    from tasks.named('jar')
-    into pluginInstallDir
-    outputs.upToDateWhen { false }
-}
-
-tasks.register('archivePlugin', Copy) {
-    group = 'distribution'
-    description = 'Archives the plugin zip for the local QA workflow.'
-    dependsOn tasks.named('check'), tasks.named('jar')
-    from tasks.named('jar')
-    into qaArchiveDir
-    outputs.upToDateWhen { false }
-    // The QA archive is optional on machines outside the maintained QA layout.
-    // A sandboxed build must still be able to install and validate the plugin.
-    onlyIf {
-        try {
-            qaArchiveDir.mkdirs()
-            // File.canWrite() can report true for a directory that still rejects
-            // file creation in restricted Windows environments. Probe a sentinel.
-            def probe = new File(qaArchiveDir, '.write-probe')
-            probe.text = 'probe'
-            probe.delete()
-            true
-        } catch (Exception ignored) {
-            false
-        }
-    }
-}
-
-tasks.named('build') {
-    dependsOn 'installPlugin', 'archivePlugin'
-}
+// The build only validates and produces the portable archive in build/dist.
+// Deployment is a manual copy so the source has no machine-specific paths and
+// no local side effects on other devices.

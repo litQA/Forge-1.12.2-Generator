@@ -375,7 +375,9 @@ gradlew.bat validateGenerator
 
 ## Install
 
-Copy the plugin archive into the MCreator plugins folder and restart MCreator:
+The build does not copy the archive anywhere. Copy the generated
+`build/dist/generator-forge-1.12.2.zip` into the MCreator plugins folder and
+restart MCreator:
 
 ```text
 <MCreator installation>/plugins/
