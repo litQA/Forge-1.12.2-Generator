@@ -570,7 +570,7 @@ This snapshot was validated with:
 - Generator validator: 82 YAML documents, 759 FreeMarker templates and 144
   template references.
 - Four converted test workspaces regenerated with `failed=0`.
-- Generated-workspace validation for 1.0.51.121 used Gradle 9.9.2 on Java 25
+- Generated-workspace validation for 1.0.52.122 used Gradle 9.9.2 on Java 25
   and a Java 8 mod toolchain; the workspace wrapper resolves the official
   Gradle 9.9.2 distribution. The resulting production jar kept
   Shadow-relocated Mixin classes and the relocated `TweakClass`.
