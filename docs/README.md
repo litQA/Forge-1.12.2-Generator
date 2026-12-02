@@ -10,7 +10,7 @@ the complete `2026.3.x` line.
 | --- | --- |
 | Plugin id | `generator-forge-1.12.2` |
 | Generator id | `forge-1.12.2` |
-| Plugin version | `2026.3-1.0.51.121-beta` |
+| Plugin version | `2026.3-1.0.52.122-beta` |
 | Minecraft / Forge | `1.12.2` / `14.23.5.2864` (declared compatible `2847`–`2864`) |
 | Gradle for generated mods | Gradle 9.9.2 + RetroFuturaGradle 2.0.6 |
 | Java for generated Gradle / MCreator | 25 (bundled MCreator JDK) |
@@ -18,7 +18,7 @@ the complete `2026.3.x` line.
 | Java toolchain for the mod | 8 |
 | License | CC BY 4.0 (see `LICENSE`) |
 
-Current snapshot: `2026.3-1.0.51.121-beta`. This release targets MCreator 2026.3
+Current snapshot: `2026.3-1.0.52.122-beta`. This release targets MCreator 2026.3
 stable build `2026.3.48716`, supports the `2026.3.x` line, updates the plugin
 and generated-workspace Gradle wrappers to 9.9.2, and aligns the plugin
 metadata and license with the project data table. The generator itself remains
@@ -59,7 +59,9 @@ relocates the embedded Mixin runtime to `org.spongepowered.<modid>` with Shadow
 9.2.2, so production jars do not share the global `org.spongepowered` namespace;
 the development jar keeps the original tweaker for `runClient`. The
 1.0.51.120/1.0.51.121 MCreator-stable-target passes change no generator
-templates.
+templates. The 1.0.52.122 pass adds per-block luminance: fixed values from 0
+to 15 and numeric procedure-driven values, with the editor field exposed and
+state-aware light updates.
 The complete five-tier support matrix is in
 [SUPPORT-MATRIX.md](SUPPORT-MATRIX.md); trigger levels are in
 [TRIGGER-CLASSIFICATION.md](TRIGGER-CLASSIFICATION.md); known

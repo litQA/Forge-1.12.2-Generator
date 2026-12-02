@@ -1,5 +1,17 @@
 # Changelog
 
+# 2026.3-1.0.52.122-beta
+
+## New Content
+
+- Block luminance now supports fixed values and numeric procedure-driven values
+  from 0 to 15.
+
+## Fixes
+
+Fixed 1 bug(s).
+- Block luminance settings were ignored, so blocks always emitted light level 0.
+
 # 2026.3-1.0.51.120-beta
 
 ## Changes

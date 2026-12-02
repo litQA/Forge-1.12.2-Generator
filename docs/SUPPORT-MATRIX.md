@@ -23,7 +23,7 @@ needs normal build, client/server and gameplay acceptance testing.
 | --- | --- |
 | Generator | `forge-1.12.2` |
 | Plugin | `generator-forge-1.12.2` |
-| Generator snapshot | `2026.3-1.0.51.121-beta` |
+| Generator snapshot | `2026.3-1.0.52.122-beta` |
 | MCreator target | stable build `2026.3.48716` (`MCreator20263`) |
 | Minecraft | `1.12.2` |
 | Forge | `14.23.5.2864` requested; generated mod declares `14.23.5.2847`–`14.23.5.2864` |
@@ -124,6 +124,7 @@ The NeoForge `hideTitle` field has no 1.12.2 equivalent and is hidden.
 | Drops and XP | Full | Native loot/drop generation and `dropXpOnBlockBreak` handling. |
 | Tool class, harvest level and placement checks | Full | Native `setHarvestLevel`, `canPlaceBlockAt` and placement procedure hooks. |
 | Block tooltips | Full | Fixed and procedure-driven tooltip hooks. |
+| Block luminance | Full | Fixed values from 0 to 15 and numeric procedure-driven values, clamped to 0–15. |
 | NBT-backed block inventory | Full | Generated `IInventory` tile entity with `Items` NBT persistence. |
 | Bound block GUI | Full | Generated `GuiContainer`/`Container` opens from the block and binds the tile entity inventory. |
 | Inventory drop on break | Full | Inventory contents are dropped according to the block's configured drop settings. |

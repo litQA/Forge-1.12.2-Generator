@@ -8,6 +8,11 @@
 <#assign customEnum = []>
 <#assign harvestLevel = 0>
 <#if (data.vanillaToolTier!"") == "STONE"><#assign harvestLevel = 1><#elseif (data.vanillaToolTier!"") == "IRON"><#assign harvestLevel = 2><#elseif (data.vanillaToolTier!"") == "DIAMOND"><#assign harvestLevel = 3></#if>
+<#macro blockLightLevel>
+	<#if data.luminance?? && !hasProcedure(data.luminance) && data.luminance.getFixedValue() != 0>
+		setLightLevel(${(data.luminance.getFixedValue() / 15.0)?c}f);
+	</#if>
+</#macro>
 <#list customProps as property>
     <#if property.value()?is_boolean>
         <#assign customBool += [property]>
@@ -79,6 +84,7 @@ public class ${name}Block extends BlockStairs {
 		setHardness(${data.hardness?c}f);
 		setResistance(${data.resistance?c}f);
 		setSoundType(SoundType.${generator.map(data.soundOnStep.getUnmappedValue(), "stepsounds")});
+		<@blockLightLevel/>
 	}
 <#elseif blockBase == "Fence">
 public class ${name}Block extends BlockFence {
@@ -89,6 +95,7 @@ public class ${name}Block extends BlockFence {
 		setHardness(${data.hardness?c}f);
 		setResistance(${data.resistance?c}f);
 		setSoundType(SoundType.${generator.map(data.soundOnStep.getUnmappedValue(), "stepsounds")});
+		<@blockLightLevel/>
 	}
 <#elseif blockBase == "Wall">
 public class ${name}Block extends BlockWall {
@@ -99,6 +106,7 @@ public class ${name}Block extends BlockWall {
 		setHardness(${data.hardness?c}f);
 		setResistance(${data.resistance?c}f);
 		setSoundType(SoundType.${generator.map(data.soundOnStep.getUnmappedValue(), "stepsounds")});
+		<@blockLightLevel/>
 	}
 <#elseif blockBase == "Door">
 public class ${name}Block extends BlockDoor {
@@ -109,6 +117,7 @@ public class ${name}Block extends BlockDoor {
 		setHardness(${data.hardness?c}f);
 		setResistance(${data.resistance?c}f);
 		setSoundType(SoundType.${generator.map(data.soundOnStep.getUnmappedValue(), "stepsounds")});
+		<@blockLightLevel/>
 	}
 <#elseif blockBase == "TrapDoor">
 public class ${name}Block extends BlockTrapDoor {
@@ -119,6 +128,7 @@ public class ${name}Block extends BlockTrapDoor {
 		setHardness(${data.hardness?c}f);
 		setResistance(${data.resistance?c}f);
 		setSoundType(SoundType.${generator.map(data.soundOnStep.getUnmappedValue(), "stepsounds")});
+		<@blockLightLevel/>
 	}
 <#elseif blockBase == "FenceGate">
 public class ${name}Block extends BlockFenceGate {
@@ -129,6 +139,7 @@ public class ${name}Block extends BlockFenceGate {
 		setHardness(${data.hardness?c}f);
 		setResistance(${data.resistance?c}f);
 		setSoundType(SoundType.${generator.map(data.soundOnStep.getUnmappedValue(), "stepsounds")});
+		<@blockLightLevel/>
 	}
 <#elseif blockBase == "Slab">
 public class ${name}Block extends Block {
@@ -145,6 +156,7 @@ public class ${name}Block extends Block {
 		setHardness(${data.hardness?c}f);
 		setResistance(${data.resistance?c}f);
 		setSoundType(SoundType.${generator.map(data.soundOnStep.getUnmappedValue(), "stepsounds")});
+		<@blockLightLevel/>
 	}
 
 	@Override protected BlockStateContainer createBlockState() {
@@ -225,6 +237,7 @@ public class ${name}Block extends Block {
 		setHardness(${data.hardness?c}f);
 		setResistance(${data.resistance?c}f);
 		setSoundType(SoundType.${generator.map(data.soundOnStep.getUnmappedValue(), "stepsounds")});
+		<@blockLightLevel/>
 		<#if customBool?has_content || customInt?has_content || customEnum?has_content>
 		setDefaultState(this.blockState.getBaseState()
 			<#list customBool as property>
@@ -619,6 +632,14 @@ public class ${name}Block extends Block {
 		<@procedureOBJToCode data.onRightClicked/>
 		</#if>
 		return <#if hasProcedure(data.onRightClicked)>true<#else>false</#if>;
+	}
+	</#if>
+
+	<#if data.luminance?? && hasProcedure(data.luminance)>
+	@Override public int getLightValue(IBlockState state, IBlockAccess world, BlockPos pos) {
+		double x = pos.getX(), y = pos.getY(), z = pos.getZ();
+		IBlockState blockstate = state;
+		return (int) Math.max(0.0D, Math.min(15.0D, <@procedureOBJToNumberCode data.luminance/>));
 	}
 	</#if>
 }

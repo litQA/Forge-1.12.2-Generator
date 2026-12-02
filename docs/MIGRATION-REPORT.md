@@ -7,11 +7,20 @@ This report documents the migration from the community
 MCreator 2026.3 stable build `2026.3.48716`, together with the decisions,
 verified behaviour and known limitations of the first development batch.
 
+## Block luminance fix
+
+The block definition previously hid the `luminance` field, and the block
+template never emitted a light-level hook. Blocks therefore always used the
+default light level of 0. The field is now exposed, fixed values emit
+`setLightLevel(value / 15)`, and numeric procedures drive a state-aware
+`getLightValue` override clamped to 0–15. The generated method receives the
+current `IBlockState`, world and position, so procedure-based light changes
+follow blockstate updates such as the Everrose `lit` property.
+
 ## 2026.3 stable release update
 
 The pre-release to stable transition required no generator API migration. This
-release therefore keeps the generator templates unchanged and updates the
-distribution boundary:
+release therefore updates the distribution boundary:
 
 - The plugin target is MCreator 2026.3 stable build `2026.3.48716`; the
   declared support range is the full `2026.3.x` line.
@@ -24,13 +33,17 @@ distribution boundary:
   material and its NOTICE remain available under `docs/`.
 - The build now installs the validated archive into the configured MCreator
   plugins directory and archives it for the local QA workflow.
-- The 1.0.51.121 build reported `VALIDATION PASSED` (82 YAML documents, 759 FTL
+- The 1.0.52.122 build reported `VALIDATION PASSED` (82 YAML documents, 759 FTL
   templates, 144 template references) and `BUILD SUCCESSFUL`. It produced a
-  472466-byte archive with SHA-256
-  `09038A395E7DD01162078F371152343E5FF7EA8CF2DD71D054F449AB888CAF5F`,
+  472597-byte archive with SHA-256
+  `1BDB5D820BA4B7187686B240BDC19702EA27DA386E36DC8AC2DC1F8C661B6FDD`,
   installed to `apps/MCreator20263/plugins/generator-forge-1.12.2.zip`. Both
   wrappers resolve the official Gradle 9.9.2 distribution; validation used
   Gradle 9.9.2 on Java 25.
+- Fixed and procedure-driven light generation was rendered from the template;
+  the emitted method bodies were compiled in a generated test workspace with
+  Gradle 9.9.2. The fixed block emits light level 15, and the procedural block
+  evaluates its luminance procedure per state.
 - The generated-workspace chain was rebuilt with Gradle 9.9.2 on Java 25. The
   production jar contained 749 entries, 569 relocated
   `org/spongepowered/qaenchants` classes, no unrelocated
