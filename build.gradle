@@ -5,14 +5,22 @@ plugins {
 group = 'net.litqa.mcreator.generator'
 version = pluginVersion
 
-// MCreator version numbers use the <major><minor padded to three digits> form for
-// releases (2026.3 -> 2026003). EAP builds additionally encode the build number
-// (2026.3.44621 -> 202600344621), because snapshot builds only accept an exact match.
+// MCreator encodes versions as <major><minor padded to three digits>
+// (2026.3 -> 2026003). Stable builds append the build number for exact
+// compatibility (2026.3.48716 -> 202600348716), while the major form supports
+// the whole 2026.3.x line.
 def versionParts = mcreatorVersion.split('\\.')
 def majorVersion = (versionParts[0] + versionParts[1].padLeft(3, '0')).toLong()
 def supportedVersion = versionParts.length > 2
         ? (majorVersion.toString() + versionParts[2].padLeft(5, '0')).toLong()
         : majorVersion
+
+def workspaceRoot = rootDir.parentFile
+def pluginInstallDir = new File(workspaceRoot, "apps/${mcreatorAppDir}/plugins")
+def qaArchiveDir = new File(
+        'B:/QA/Documents/\u6211\u7684\u4e16\u754cMinecraft/\u521b\u5efa\u7684Mcreator\u63d2\u4ef6',
+        mcreatorVersion
+)
 
 java {
     toolchain {
@@ -73,4 +81,38 @@ tasks.register('validateGenerator', JavaExec) {
 
 tasks.named('check') {
     dependsOn 'validateGenerator'
+}
+
+// Install only after validation and packaging have both completed, so a failed
+// validator never replaces a working plugin in the local MCreator installation.
+tasks.register('installPlugin', Copy) {
+    group = 'distribution'
+    description = 'Copies the plugin archive into the configured MCreator plugins folder.'
+    dependsOn tasks.named('check'), tasks.named('jar')
+    from tasks.named('jar')
+    into pluginInstallDir
+    outputs.upToDateWhen { false }
+}
+
+tasks.register('archivePlugin', Copy) {
+    group = 'distribution'
+    description = 'Archives the plugin zip for the local QA workflow.'
+    dependsOn tasks.named('check'), tasks.named('jar')
+    from tasks.named('jar')
+    into qaArchiveDir
+    outputs.upToDateWhen { false }
+    // The QA archive is optional on machines outside the maintained QA layout.
+    // A sandboxed build must still be able to install and validate the plugin.
+    onlyIf {
+        try {
+            qaArchiveDir.mkdirs()
+            qaArchiveDir.isDirectory() && qaArchiveDir.canWrite()
+        } catch (Exception ignored) {
+            false
+        }
+    }
+}
+
+tasks.named('build') {
+    dependsOn 'installPlugin', 'archivePlugin'
 }

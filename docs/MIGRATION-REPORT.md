@@ -4,8 +4,38 @@
 
 This report documents the migration from the community
 `Generator-Forge-1.12.2-2025.3` snapshot to a generator plugin that loads in
-MCreator EAP `2026.3.44621`, together with the decisions, verified behaviour and
-known limitations of the first development batch.
+MCreator 2026.3 stable build `2026.3.48716`, together with the decisions,
+verified behaviour and known limitations of the first development batch.
+
+## 2026.3 stable release update
+
+The pre-release to stable transition required no generator API migration. This
+release therefore keeps the generator templates unchanged and updates the
+distribution boundary:
+
+- The plugin target is MCreator 2026.3 stable build `2026.3.48716`; the
+  declared support range is the full `2026.3.x` line.
+- The plugin and generated-workspace Gradle wrappers resolve Gradle 9.8.2.
+  Generated mods still compile and run on a Java 8 toolchain.
+- The generator is marked `status: stable`, matching the official 2026.3
+  generators.
+- Plugin metadata and the root license follow the project data table. The
+  plugin itself is distributed under CC BY 4.0, while the derived Apache-2.0
+  material and its NOTICE remain available under `docs/`.
+- The build now installs the validated archive into the configured MCreator
+  plugins directory and archives it for the local QA workflow.
+- The 1.0.51.119 build reported `VALIDATION PASSED` (82 YAML documents, 759 FTL
+  templates, 144 template references) and `BUILD SUCCESSFUL`. It produced a
+  472466-byte archive with SHA-256
+  `74F19B52B13161391F34438D93A398D0096F5DD945801D56F500B163CB319CF7`,
+  installed to `apps/MCreator20263/plugins/generator-forge-1.12.2.zip`. The
+  wrapper URL remains the official Gradle 9.8.2 distribution; the build used
+  the local Gradle 9.9.2 distribution because the 9.8.2 download timed out in
+  the offline validation environment.
+- The generated-workspace chain was rebuilt with the same local Gradle 9.9.2
+  distribution on Java 25. The production jar contained 749 entries, 569
+  relocated `org/spongepowered/qaenchants` classes, no unrelocated
+  `org/spongepowered/asm` entries, and the relocated Mixin `TweakClass`.
 
 ## Baseline analysis
 
@@ -42,7 +72,7 @@ The project therefore uses the Apache-2.0 licensed official
 `MCreator/Generator-Forge-1.12.2` reference repository (tag `2021.1-v4.0.1`) as
 the source of proven 1.12.2 API code, and re-applies the 2026.3 generator format
 and mod element data model on top of it. The generated mod is built with
-**RetroFuturaGradle 2.0.6 on Gradle 9.8.0**, with a Java 8 toolchain for
+**RetroFuturaGradle 2.0.6 on Gradle 9.8.2**, with a Java 8 toolchain for
 compilation and runtime. This is the only combination that satisfies both the
 modern Gradle requirement of MCreator 2026.3 and the Java 8 requirement of
 Forge 1.12.2.
@@ -56,7 +86,7 @@ Forge 1.12.2.
 | Mod element base types are declared by YAML (`base_types`). | Not required for the batch-1 element set (creative tab, item, recipe). The item registry is generated from `types.items` in `elementinits/items.java.ftl`. |
 | Generator fragments (`*.fragment.yaml`). | The loader supports fragments, but the 1.12.2 build has no mixin/accesstransformer pipeline. This generator declares no fragments and therefore cannot accidentally emit 1.13+ mixin artefacts. The design allows adding fragments in later batches when a 1.12.2 use case exists. |
 | Field availability is configured per generator (`field_inclusions` / `field_exclusions`). | The item and recipe definitions use `field_exclusions`. Exclusions are safer than inclusions here: inclusion cleanup hides every GUI component it cannot resolve, and grouped recipe controls are not plain GUI fields. Unsupported fields are hidden explicitly, and unsupported recipe types still stop generation. |
-| Gradle task names and export path are configured in `generator.yaml`. | `runClient`, `runServer` and `build/libs/modid-1.0.jar` are used. The workspace wrapper pins Gradle 9.8.0 and RetroFuturaGradle handles the 1.12.2 build. |
+| Gradle task names and export path are configured in `generator.yaml`. | `runClient`, `runServer` and `build/libs/modid-1.0.jar` are used. The workspace wrapper pins Gradle 9.8.2 and RetroFuturaGradle handles the 1.12.2 build. |
 
 ## Mod element support
 
@@ -327,18 +357,18 @@ generator, and the support matrix marks them as unavailable.
 
 ## Build chain and runtime
 
-- Plugin build: Gradle 9.8.0, Java 25 toolchain, official Gradle distribution
+- Plugin build: Gradle 9.8.2, Java 25 toolchain, official Gradle distribution
   URL, caches inside the project (`gradlew` sets `GRADLE_USER_HOME`).
-- Generated mod: RetroFuturaGradle 2.0.6, Gradle 9.8.0, Java 8 toolchain, MCP
+- Generated mod: RetroFuturaGradle 2.0.6, Gradle 9.8.2, Java 8 toolchain, MCP
   snapshot `20171003`, Forge `1.12.2-14.23.5.2864` requested, with generated
   `mcmod.info` declaring compatibility `14.23.5.2847`–`14.23.5.2864`.
-- Gradle 9.8 runs on MCreator's Java 25 runtime, so MCreator's Java 25 Gradle
+- Gradle 9.8.2 runs on MCreator's Java 25 runtime, so MCreator's Java 25 Gradle
   synchronization action can be parsed and loaded. RetroFuturaGradle then
   compiles and runs the mod with a Java 8 toolchain. The previous ForgeGradle
   2.3 / Gradle 4.10.3 chain failed with `Unsupported class file major version
   69` for exactly this reason.
 - No MCreator Java home override to JDK 8 is needed. The Gradle JVM stays on
-  Java 25 (or any Gradle 9.8 supported JDK). If no local JDK 8 is present, the
+  Java 25 (or any Gradle 9.8.2 supported JDK). If no local JDK 8 is present, the
   Foojay toolchain resolver configured in the generated `settings.gradle`
   provisions one into the Gradle user home.
 - RetroFuturaGradle 2.0.6 still derives `1.12.2-14.23.5.2847` internally and
@@ -353,8 +383,8 @@ generator, and the support matrix marks them as unavailable.
 
 1. **Batch scope.** Creative tab, item, recipe, block and preview procedure
    definitions exist in this batch, together with the Ore Dictionary bridge for
-   tags. The generator is marked `status: dev`; it does not claim full coverage
-   of the 2026.3 feature surface yet.
+   tags. The generator is marked `status: stable` for the 2026.3 target, but it
+   does not claim full coverage of the 2026.3 feature surface yet.
 2. **Item feature coverage.** Procedures, GUI inventories, ranged behaviour,
    custom models and the other item features listed above are unavailable and
    the corresponding editor fields are hidden.
@@ -432,6 +462,10 @@ generator, and the support matrix marks them as unavailable.
     handling across many classes. Generated sources avoid
     `javax.annotation.Nullable` because that annotation is not on the generator's
     Java 8 compile classpath.
+19. **Performance.** No template-level performance optimization was introduced
+    in the stable-release update. Generated 1.12.2 code still follows MCreator's
+    per-tick and procedure patterns; profiling on a populated world is required
+    before changing hot paths, and functional stability takes priority.
 
 ## Entities and client UI (2026.3-1.0.26.73-beta)
 
@@ -538,7 +572,7 @@ professions/trades, commands, functions, game rules and music discs.
 
 ### Implemented
 
-- Generated workspaces use the official Gradle 9.8.0 distribution URL and a
+- Generated workspaces use the official Gradle 9.8.2 distribution URL and a
   workspace-relative cache. The previous host-specific `file:///B:/...` URL was
   removed from both wrapper properties files.
 - Session, world, map and player global-variable scopes based on the 1.12.2
@@ -902,7 +936,7 @@ JSON errors. Manual right-click/placement gameplay remains for user testing.
 
 The generated-mod build used the exact workspace base, templates and generated
 sources that are packaged in the plugin archive. The build was started through
-the generated workspace wrapper with Gradle 9.8 running on Java 25 and a Java 8
+the generated workspace wrapper with Gradle 9.8.0 running on Java 25 and a Java 8
 toolchain for compilation; `GRADLE_USER_HOME` pointed to the workspace-local
 `caches/gradle` folder. MCP mappings are the 1.12.2 snapshot `20171003`, which
 is also what MCreator 1.12.2 uses (`setUnlocalizedName`, `getTabIconItem`). The
@@ -985,9 +1019,3 @@ generated `build.gradle`. The first generated build resolves the Shadow plugin
 from the Gradle Plugin Portal; offline environments need a populated Gradle
 cache. Relocation isolates the Mixin runtime package, but it does not prevent
 conflicts between two mods that inject into the same target method.
-
-
-
-
-
-

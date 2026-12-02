@@ -1,5 +1,16 @@
 # Changelog
 
+# 2026.3-1.0.51.119-beta
+
+## Changes
+
+- The plugin now targets MCreator 2026.3 stable build `2026.3.48716` and the
+  complete `2026.3.x` line.
+- The plugin and generated-workspace wrappers resolve Gradle 9.8.2.
+- The Forge 1.12.2 generator is marked `stable` for the 2026.3 target.
+- Plugin metadata and the root license now follow the project data table:
+  CC BY 4.0, with the Apache-2.0 reference notices retained under `docs/`.
+
 # 2026.3-1.0.50.118-beta
 
 ## Fixes

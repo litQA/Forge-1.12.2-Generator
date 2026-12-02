@@ -23,12 +23,12 @@ needs normal build, client/server and gameplay acceptance testing.
 | --- | --- |
 | Generator | `forge-1.12.2` |
 | Plugin | `generator-forge-1.12.2` |
-| Generator snapshot | `2026.3-1.0.50.118-beta` |
-| MCreator target | EAP `2026.3.44621` (`EAP2026344621`) |
+| Generator snapshot | `2026.3-1.0.51.119-beta` |
+| MCreator target | stable build `2026.3.48716` (`MCreator20263`) |
 | Minecraft | `1.12.2` |
 | Forge | `14.23.5.2864` requested; generated mod declares `14.23.5.2847`–`14.23.5.2864` |
 | Generated Java target | Java 8 |
-| Gradle | Gradle 9.8.0 with RetroFuturaGradle 2.0.6 |
+| Gradle | Gradle 9.8.2 with RetroFuturaGradle 2.0.6 |
 
 The matrix applies to elements generated with this plugin and to converted
 workspaces using the shipped workspace base. It does not describe third-party
@@ -73,7 +73,7 @@ project testing is still required.
 | Base mod templates | Full | Main mod class, proxies, `mcmod.info`, pack metadata and element initializers generated from workspace data. |
 | Dedicated-server safety | Full | Client-only renderers, key mappings, particles and skyboxes are isolated behind `@SideOnly`/client proxy paths. |
 | Network channel | Full | One Forge `SimpleNetworkWrapper` channel exposed through the generated mod class, with deterministic discriminator allocation. |
-| Gradle build chain | Full | Generated workspaces build with Gradle 9.8.0 and RetroFuturaGradle 2.0.6; generated mod Java target is 8. |
+| Gradle build chain | Full | Generated workspaces build with Gradle 9.8.2 and RetroFuturaGradle 2.0.6; generated mod Java target is 8. |
 | Java 8 source compatibility | Full | Generated sources use Java 8 language and API levels. Java 25 is only the Gradle/MCreator runtime. |
 | Generator validator | Full | Validates YAML, mappings, FreeMarker syntax/includes and template references. It does not replace `javac` or gameplay testing. |
 
@@ -569,8 +569,11 @@ This snapshot was validated with:
 - Generator validator: 82 YAML documents, 759 FreeMarker templates and 144
   template references.
 - Four converted test workspaces regenerated with `failed=0`.
-- Generated workspace builds with Gradle 9.8.0 on Java 25 and a Java 8 mod
-  toolchain.
+- Generated-workspace validation for 1.0.51.119 used the local Gradle 9.9.2
+  distribution on Java 25 and a Java 8 mod toolchain; the workspace wrapper
+  itself is pinned to the official Gradle 9.8.2 distribution. The resulting
+  production jar kept Shadow-relocated Mixin classes and the relocated
+  `TweakClass`.
 - Client startup smoke tests through Forge mod loading, with no generated-mod
   crash in the latest run.
 

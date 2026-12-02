@@ -1,7 +1,7 @@
 name: Forge for @minecraft (@buildfileversion)
-status: dev
+status: stable
 buildfileversion: 14.23.5.2864
-subversion: 1.6 # force workspace base refresh after Shadow Mixin relocation
+subversion: 1.7 # refresh generated workspaces after the Gradle 9.8.2 wrapper update
 
 # Java model key used by the legacy 1.12.2 renderer (ModelRenderer based models).
 java_models:
