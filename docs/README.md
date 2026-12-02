@@ -620,6 +620,14 @@ plugin-branch-2026.3/
     749 entries, 569 relocated `org/spongepowered/qaenchants` classes, zero
     unrelocated `org/spongepowered/asm` entries, and the relocated
     `TweakClass: org.spongepowered.qaenchants.asm.launch.MixinTweaker`.
+39. The 1.0.52.122 block-luminance build reported `VALIDATION PASSED` (82 YAML
+    documents, 759 FTL templates, 144 template references) and
+    `BUILD SUCCESSFUL`. The 472597-byte archive with SHA-256
+    `1BDB5D820BA4B7187686B240BDC19702EA27DA386E36DC8AC2DC1F8C661B6FDD`
+    was installed in `apps/MCreator20263/plugins/generator-forge-1.12.2.zip`
+    and copied to the `2026.3` QA archive. Fixed and procedure-driven light
+    methods were rendered from the template, and the emitted method bodies
+    compiled in the generated test workspace.
 
 The latest user tests confirmed custom dimension portals, skyboxes, terrain,
 cave/Nether Mixin basics, custom biome/weight behavior and chunk seam fixes.
@@ -637,9 +645,9 @@ teleport/effect flow still need real-client gameplay testing; the conversion UI
 flow also remains to be rechecked. The 1.0.50.118 Shadow relocation has been
 validated by build, archive inspection and a development-client mixin smoke
 test; a production client with a normal mod list still needs the user's
-real-machine test. The 1.0.51.121 MCreator-stable-target build has been built and installed;
-loading it in the stable MCreator GUI and the final production-client test
-remain for the user's real-machine pass.
+real-machine test. The 1.0.52.122 block-luminance build has been built and
+installed; loading it in the stable MCreator GUI and the final production-client
+test remain for the user's real-machine pass.
 
 ## Attribution
 
