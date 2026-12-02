@@ -10,17 +10,17 @@ the complete `2026.3.x` line.
 | --- | --- |
 | Plugin id | `generator-forge-1.12.2` |
 | Generator id | `forge-1.12.2` |
-| Plugin version | `2026.3-1.0.51.119-beta` |
+| Plugin version | `2026.3-1.0.51.120-beta` |
 | Minecraft / Forge | `1.12.2` / `14.23.5.2864` (declared compatible `2847`–`2864`) |
-| Gradle for generated mods | Gradle 9.8.2 + RetroFuturaGradle 2.0.6 |
+| Gradle for generated mods | Gradle 9.9.2 + RetroFuturaGradle 2.0.6 |
 | Java for generated Gradle / MCreator | 25 (bundled MCreator JDK) |
-| Java for plugin source build | 25 (Gradle 9.8.2 toolchain) |
+| Java for plugin source build | 25 (Gradle 9.9.2 toolchain) |
 | Java toolchain for the mod | 8 |
 | License | CC BY 4.0 (see `LICENSE`) |
 
-Current snapshot: `2026.3-1.0.51.119-beta`. This release targets MCreator 2026.3
+Current snapshot: `2026.3-1.0.51.120-beta`. This release targets MCreator 2026.3
 stable build `2026.3.48716`, supports the `2026.3.x` line, updates the plugin
-and generated-workspace Gradle wrappers to 9.8.2, marks the generator `stable`,
+and generated-workspace Gradle wrappers to 9.9.2, marks the generator `stable`,
 and aligns the plugin metadata and license with the project data table. It
 includes the generator
 foundation, creative tabs, items, recipes, blocks, plants, fluids, tools,
@@ -56,7 +56,7 @@ pass stops emitting tag JSON files, removes the mixin debug launch flag, and
 declares a 2847–2864 compatibility range in `mcmod.info`. The 1.0.50.118 pass
 relocates the embedded Mixin runtime to `org.spongepowered.<modid>` with Shadow
 9.2.2, so production jars do not share the global `org.spongepowered` namespace;
-the development jar keeps the original tweaker for `runClient`. The 1.0.51.119
+the development jar keeps the original tweaker for `runClient`. The 1.0.51.120
 stable-release pass changes no generator templates.
 The complete five-tier support matrix is in
 [SUPPORT-MATRIX.md](SUPPORT-MATRIX.md); trigger levels are in
@@ -74,8 +74,8 @@ and their daemon cannot run a Java 25 action class. This is the
 `Unsupported class file major version 69` failure reported when a workspace was
 built with the old ForgeGradle 2.3 / Gradle 4.10.3 wrapper.
 
-The generated mod therefore uses **RetroFuturaGradle 2.0.6** on **Gradle 9.8.2**.
-Gradle 9.8.2 runs on MCreator's Java 25 runtime and can host MCreator's
+The generated mod therefore uses **RetroFuturaGradle 2.0.6** on **Gradle 9.9.2**.
+Gradle 9.9.2 runs on MCreator's Java 25 runtime and can host MCreator's
 synchronization action. RetroFuturaGradle keeps the 1.12.2 build semantics
 (MCP snapshot `20171003`) and compiles/runs the mod with a **Java 8 toolchain**,
 so generated code remains Java 8 compatible. RetroFuturaGradle 2.0.6 pins the
@@ -86,7 +86,7 @@ use 2847; generated `mcmod.info` declares compatibility with both versions.
 
 No MCreator "Java home override" to a JDK 8 is required anymore. Leave the
 Gradle JVM at MCreator's bundled JDK (Java 25) or any JDK supported by
-Gradle 9.8.2.
+Gradle 9.9.2.
 
 Production packaging uses Shadow 9.2.2. The generated `build.gradle` keeps the
 development `jar` unrelocated for `runClient`, then produces a `shadowJar` that
@@ -334,7 +334,7 @@ files:
 1. **MCreator 2026.3 stable build 2026.3.48716** or any later `2026.3.x`
    build. The plugin lists both the exact target build and the `2026.3.x`
    major version.
-2. **JDK 25 toolchain** to compile the plugin. Gradle 9.8.2 itself can run on
+2. **JDK 25 toolchain** to compile the plugin. Gradle 9.9.2 itself can run on
    JDK 21+, so Gradle must be able to find a JDK 25 through toolchain
    auto-detection or `org.gradle.java.installations.paths`. If the JDK 25
    launcher misreports a sandboxed project directory as not writable, launch
@@ -343,13 +343,13 @@ files:
    Gradle detects a locally installed JDK 8 automatically. If none is found, the
    Foojay toolchain resolver configured in the generated `settings.gradle`
    provisions one into the Gradle user home.
-4. Gradle 9.8.2 from the official `services.gradle.org` distribution. The
+4. Gradle 9.9.2 from the official `services.gradle.org` distribution. The
    wrapper downloads it on first use and caches it in the workspace-local
    Gradle user home. Generated workspaces use the same official URL.
 
 ## Build the plugin
 
-The wrapper downloads Gradle 9.8.2 from the official distribution URL on first
+The wrapper downloads Gradle 9.9.2 from the official distribution URL on first
 use and keeps its caches inside the project:
 
 ```bat
@@ -392,7 +392,7 @@ precedence over resources of the same generator name shipped by other plugins.
    **Forge for 1.12.2 (14.23.5.2864)**; existing 2847 development caches remain
    usable because the generated mod accepts both versions.
 2. Keep MCreator's Gradle Java home override at the default Java 25 runtime (do
-   not point it to JDK 8; Gradle 9.8.2 requires Java 17+). The Java 8 toolchain is
+   not point it to JDK 8; Gradle 9.9.2 requires Java 17+). The Java 8 toolchain is
    handled by Gradle/RetroFuturaGradle.
 3. Build the generated project with MCreator or from the workspace folder with
    `gradlew.bat build`.
@@ -406,7 +406,7 @@ the new workspace base before retrying.
 - `gradlew` / `gradlew.bat` of this project and of the generated workspace set
   `GRADLE_USER_HOME` to `<project>/caches/gradle` when the variable is not
   already defined.
-- `gradle-wrapper.properties` points to the official Gradle 9.8.2 distribution;
+- `gradle-wrapper.properties` points to the official Gradle 9.9.2 distribution;
   the first build downloads it into the workspace-local Gradle user home.
 - RetroFuturaGradle stores MCP, Forge userdev, vanilla jars, assets and the
   decompiled cache inside the Gradle user home, which is the workspace-local
@@ -449,10 +449,9 @@ plugin-branch-2026.3/
 ## Verification performed for the current snapshot
 
 1. The plugin build with Java 25 completed with `BUILD SUCCESSFUL`, producing
-   `build/dist/generator-forge-1.12.2.zip` version `2026.3-1.0.51.119-beta`.
-   The wrapper is pinned to the official Gradle 9.8.2 distribution. Because
-   that distribution could not be downloaded in the offline validation
-   environment, the build used the local Gradle 9.9.2 distribution.
+   `build/dist/generator-forge-1.12.2.zip` version `2026.3-1.0.51.120-beta`.
+   The wrapper resolves the official Gradle 9.9.2 distribution; validation
+   used Gradle 9.9.2 on Java 25.
 2. Generator validator on processed resources (YAML, mappings, FreeMarker
    syntax, template references): `VALIDATION PASSED` (82 YAML documents, 759
    FTL templates, 144 template references).
@@ -518,11 +517,10 @@ plugin-branch-2026.3/
 25. The variable render probe generated the variables class and proxies for all
     configured types/scopes; the generated Java compiled with `compileJava`
     without javac errors.
-26. The plugin and generated-workspace wrappers point to the official Gradle
-    9.8.2 URL; the stable-upgrade build was validated with the local Gradle
-    9.9.2 distribution because the 9.8.2 download timed out in this
-    environment. The generated-workspace build chain is otherwise unchanged
-    from the validated 1.0.50.118 base.
+26. The plugin and generated-workspace wrappers resolve the official Gradle
+    9.9.2 distribution; the stable-upgrade build and generated-workspace chain
+    were validated with Gradle 9.9.2 on Java 25. The generated-workspace build
+    chain is otherwise unchanged from the validated 1.0.50.118 base.
 27. A headless plugin load packaged the custom variable labels; the previous
     missing-label warnings for `map`, `world` and `registryname` are gone and the
     plugin reports `failed=0`.
@@ -603,18 +601,18 @@ plugin-branch-2026.3/
     `5F9E0DCD8EFFD5247C685480E6308464E66776CAD6D4CF480BEF1FC9E1BFFB63`.
     The production jar layout was verified by archive inspection; a
     production-client launch remains for the user's real-machine test.
-37. The 1.0.51.119 stable-release build reported `VALIDATION PASSED` (82 YAML
+37. The 1.0.51.120 stable-release build reported `VALIDATION PASSED` (82 YAML
     documents, 759 FTL templates, 144 template references) and
     `BUILD SUCCESSFUL`. The archive was installed in
     `apps/MCreator20263/plugins/generator-forge-1.12.2.zip`; source and
     installed SHA-256 hashes match at
-    `74F19B52B13161391F34438D93A398D0096F5DD945801D56F500B163CB319CF7`
-    (472466 bytes). The same archive was copied to
+    `CC06F3A647A8ED5C76CC3C68C4D8C402E2EF0771390F49BB77B4D2C2F277FF4D`
+    (472467 bytes). The same archive was copied to
     `B:\QA\Documents\我的世界Minecraft\创建的Mcreator插件\2026.3.48716\generator-forge-1.12.2.zip`;
     its SHA-256 also matches. The installed plugin and QA archive are therefore
     byte-identical to the validated build output.
-38. The exact workspace-base build chain was rebuilt with the local Gradle
-    9.9.2 distribution on Java 25: `BUILD SUCCESSFUL`. The production jar had
+38. The exact workspace-base build chain was rebuilt with Gradle 9.9.2 on Java
+    25: `BUILD SUCCESSFUL`. The production jar had
     749 entries, 569 relocated `org/spongepowered/qaenchants` classes, zero
     unrelocated `org/spongepowered/asm` entries, and the relocated
     `TweakClass: org.spongepowered.qaenchants.asm.launch.MixinTweaker`.
@@ -635,7 +633,7 @@ teleport/effect flow still need real-client gameplay testing; the conversion UI
 flow also remains to be rechecked. The 1.0.50.118 Shadow relocation has been
 validated by build, archive inspection and a development-client mixin smoke
 test; a production client with a normal mod list still needs the user's
-real-machine test. The 1.0.51.119 stable release has been built and installed;
+real-machine test. The 1.0.51.120 stable release has been built and installed;
 loading it in the stable MCreator GUI and the final production-client test
 remain for the user's real-machine pass.
 

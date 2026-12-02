@@ -33,14 +33,14 @@ upstream NOTICE text is included in `NOTICE.txt`.
 - Source: `https://github.com/GTNewHorizons/RetroFuturaGradle`, version `2.0.6`
 - License: GNU Lesser General Public License 2.1
 - Purpose: build-time Gradle plugin used by generated mods to compile and run
-  Forge 1.12.2 projects on Gradle 9.8.2 with a Java 8 toolchain.
+  Forge 1.12.2 projects on Gradle 9.9.2 with a Java 8 toolchain.
 - Distribution: fetched at build time from the GT New Horizons Maven repository
   (`https://nexus.gtnewhorizons.com/repository/public/`). No
   RetroFuturaGradle code is bundled in this plugin archive.
 
 ## Gradle wrapper
 
-The `gradlew`, `gradlew.bat` and `gradle/wrapper` files use the Gradle 9.8
+The `gradlew`, `gradlew.bat` and `gradle/wrapper` files use the Gradle 9.9
 wrapper series and are licensed under the Apache License 2.0. The plugin and
-generated-workspace wrapper properties resolve the official Gradle 9.8.2
+generated-workspace wrapper properties resolve the official Gradle 9.9.2
 distribution.

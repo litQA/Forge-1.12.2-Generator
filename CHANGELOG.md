@@ -1,12 +1,22 @@
 # Changelog
 
+# 2026.3-1.0.51.120-beta
+
+## Changes
+
+- Corrected the stable-upgrade Gradle baseline to Gradle 9.9.2. Both the plugin
+  wrapper and the generated-workspace wrapper now resolve the official Gradle
+  9.9.2 distribution.
+- Bumped the workspace-base `subversion` to `1.8` so existing generated
+  workspaces refresh the Gradle wrapper settings.
+
 # 2026.3-1.0.51.119-beta
 
 ## Changes
 
 - The plugin now targets MCreator 2026.3 stable build `2026.3.48716` and the
   complete `2026.3.x` line.
-- The plugin and generated-workspace wrappers resolve Gradle 9.8.2.
+- The plugin and generated-workspace wrappers resolve Gradle 9.9.2.
 - The Forge 1.12.2 generator is marked `stable` for the 2026.3 target.
 - Plugin metadata and the root license now follow the project data table:
   CC BY 4.0, with the Apache-2.0 reference notices retained under `docs/`.

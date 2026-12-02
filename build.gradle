@@ -106,7 +106,12 @@ tasks.register('archivePlugin', Copy) {
     onlyIf {
         try {
             qaArchiveDir.mkdirs()
-            qaArchiveDir.isDirectory() && qaArchiveDir.canWrite()
+            // File.canWrite() can report true for a directory that still rejects
+            // file creation in restricted Windows environments. Probe a sentinel.
+            def probe = new File(qaArchiveDir, '.write-probe')
+            probe.text = 'probe'
+            probe.delete()
+            true
         } catch (Exception ignored) {
             false
         }
