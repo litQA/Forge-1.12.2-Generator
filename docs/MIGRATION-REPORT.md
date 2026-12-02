@@ -31,20 +31,16 @@ release therefore updates the distribution boundary:
 - Plugin metadata and the root license follow the project data table. The
   plugin itself is distributed under CC BY 4.0, while the derived Apache-2.0
   material and its NOTICE remain available under `docs/`.
-- The build produces only the portable archive in `build/dist`. Installing it
-  into a local MCreator tree and copying it to a QA archive are explicit manual
-  steps, so the source contains no machine-specific deployment paths.
-- The 1.0.52.122 build reported `VALIDATION PASSED` (82 YAML documents, 759 FTL
-  templates, 144 template references) and `BUILD SUCCESSFUL`. It produced a
-  472597-byte archive with SHA-256
-  `1BDB5D820BA4B7187686B240BDC19702EA27DA386E36DC8AC2DC1F8C661B6FDD`,
-  installed to `apps/MCreator20263/plugins/generator-forge-1.12.2.zip`. Both
-  wrappers resolve the official Gradle 9.9.2 distribution; validation used
-  Gradle 9.9.2 on Java 25.
+- The build produces only the portable archive in `build/dist`. Installing it or
+  copying it to any external location is an explicit manual step, so the source
+  contains no machine-specific deployment paths.
+- The 1.0.52.122 build passed the generator validator and produced a working
+  archive. Both wrappers resolve the official Gradle 9.9.2 distribution;
+  validation used Gradle 9.9.2 on Java 25.
 - Fixed and procedure-driven light generation was rendered from the template;
-  the emitted method bodies were compiled in a generated test workspace with
-  Gradle 9.9.2. The fixed block emits light level 15, and the procedural block
-  evaluates its luminance procedure per state.
+  the emitted method bodies were compiled in a generated test workspace. The
+  fixed block emits light level 15, and the procedural block evaluates its
+  luminance procedure per state.
 - The generated-workspace chain was rebuilt with Gradle 9.9.2 on Java 25. The
   production jar contained 749 entries, 569 relocated
   `org/spongepowered/qaenchants` classes, no unrelocated
@@ -586,7 +582,7 @@ professions/trades, commands, functions, game rules and music discs.
 ### Implemented
 
 - Generated workspaces use the official Gradle 9.9.2 distribution URL and a
-  workspace-relative cache. The previous host-specific `file:///B:/...` URL was
+  workspace-relative cache. A previous host-specific absolute file URL was
   removed from both wrapper properties files.
 - Session, world, map and player global-variable scopes based on the 1.12.2
   reference implementation.
@@ -867,7 +863,7 @@ sound procedures skip empty mapped sound names.
 
 ### Verification
 
-`VALIDATION PASSED` reports 82 YAML documents, 758 FTL templates and 143
+`VALIDATION PASSED` reports 82 YAML documents, 759 FTL templates and 144
 template references. All four test workspaces regenerate and compile after
 the final templates. The test workspaces were rebuilt and launched with fresh
 mod jars. Manual collision, GUI/inventory, block-inventory, item placement and
@@ -913,12 +909,12 @@ JSON errors. Manual right-click/placement gameplay remains for user testing.
 | Step | Result |
 | --- | --- |
 | Plugin build (`gradlew build`, Java 25 toolchain) | `BUILD SUCCESSFUL` |
-| Static validator | `VALIDATION PASSED` (82 YAML documents, 758 templates, 143 template references) |
-| Plugin discovery in MCreator 2026.3.44621 | Plugin loaded, `compatible=true`, weight 100 |
+| Static validator | `VALIDATION PASSED` (82 YAML documents, 759 templates, 144 template references) |
+| Plugin discovery in MCreator 2026.3 (EAP-period test) | Plugin loaded, `compatible=true`, weight 100 |
 | Workspace creation with `forge-1.12.2` | Succeeded in headless MCreator harness |
 | Workspace base refresh over stale Fabric `build.gradle` | `setupWorkspaceBase` replaced the file with the Forge RFG base; `subversion` `1.1` marks older workspaces for setup |
 | Base and element template rendering | Succeeded; tab, item and recipe sources and JSON generated |
-| RetroFuturaGradle 2.0.6 / Gradle 9.8.0 / Java 8 toolchain | `BUILD SUCCESSFUL`; `build/libs/modid-1.0.jar` (reobfuscated) and `modid-1.0-dev.jar` produced. Only deprecation notes for `setUnlocalizedName` (expected on 1.12.2). |
+| RetroFuturaGradle 2.0.6 / Gradle 9.9.2 / Java 8 toolchain | `BUILD SUCCESSFUL`; `build/libs/modid-1.0.jar` (reobfuscated) and `modid-1.0-dev.jar` produced. Only deprecation notes for `setUnlocalizedName` (expected on 1.12.2). |
 | Multi-tab item (`CUSTOM:ModTab` + `FOOD`) | `BUILD SUCCESSFUL`; generated item contains the `getSubItems` override and both tab entries. In-game membership is part of the user's real-device test. |
 | Crafting + smelting + brewing recipe workspace | `BUILD SUCCESSFUL`; the generated `<Mod>Recipes` class registers a furnace recipe through `GameRegistry.addSmelting` and a brewing recipe through `BrewingRecipeRegistry`, with a potion-type aware `IBrewingRecipe` implementation. |
 | Basic cube block + block item + Ore Dictionary tags | `BUILD SUCCESSFUL`; the generated `<Mod>Blocks`/`<Mod>Items` classes register a block and its item, and `<Mod>OreDictionary` registers `oreTest`/`ingotTest` entries from `BLOCKS`/`ITEMS` tags. |
@@ -949,9 +945,9 @@ JSON errors. Manual right-click/placement gameplay remains for user testing.
 
 The generated-mod build used the exact workspace base, templates and generated
 sources that are packaged in the plugin archive. The build was started through
-the generated workspace wrapper with Gradle 9.8.0 running on Java 25 and a Java 8
+the generated workspace wrapper with Gradle 9.9.2 running on Java 25 and a Java 8
 toolchain for compilation; `GRADLE_USER_HOME` pointed to the workspace-local
-`caches/gradle` folder. MCP mappings are the 1.12.2 snapshot `20171003`, which
+caches folder. MCP mappings are the 1.12.2 snapshot `20171003`, which
 is also what MCreator 1.12.2 uses (`setUnlocalizedName`, `getTabIconItem`). The
 MCP `stable` channel is intentionally not used because it contains Mojang
 official names (`setTranslationKey`, `createIcon`) that do not match the 1.12.2
