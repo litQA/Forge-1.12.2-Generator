@@ -28,7 +28,7 @@ needs normal build, client/server and gameplay acceptance testing.
 | Minecraft | `1.12.2` |
 | Forge | `14.23.5.2864` requested; generated mod declares `14.23.5.2847`–`14.23.5.2864` |
 | Generated Java target | Java 8 |
-| Gradle | Gradle 9.9.2 with RetroFuturaGradle 2.0.6 |
+| Gradle | Gradle 9.9.3 with RetroFuturaGradle 2.0.6 |
 
 The matrix applies to elements generated with this plugin and to converted
 workspaces using the shipped workspace base. It does not describe third-party
@@ -73,7 +73,7 @@ project testing is still required.
 | Base mod templates | Full | Main mod class, proxies, `mcmod.info`, pack metadata and element initializers generated from workspace data. |
 | Dedicated-server safety | Full | Client-only renderers, key mappings, particles and skyboxes are isolated behind `@SideOnly`/client proxy paths. |
 | Network channel | Full | One Forge `SimpleNetworkWrapper` channel exposed through the generated mod class, with deterministic discriminator allocation. |
-| Gradle build chain | Full | Generated workspaces build with Gradle 9.9.2 and RetroFuturaGradle 2.0.6; generated mod Java target is 8. |
+| Gradle build chain | Full | Generated workspaces build with Gradle 9.9.3 and RetroFuturaGradle 2.0.6; generated mod Java target is 8. |
 | Java 8 source compatibility | Full | Generated sources use Java 8 language and API levels. Java 25 is only the Gradle/MCreator runtime. |
 | Generator validator | Full | Validates YAML, mappings, FreeMarker syntax/includes and template references. It does not replace `javac` or gameplay testing. |
 
@@ -574,6 +574,10 @@ This snapshot was validated with:
   and a Java 8 mod toolchain; the workspace wrapper resolves the official
   Gradle 9.9.2 distribution. The resulting production jar kept
   Shadow-relocated Mixin classes and the relocated `TweakClass`.
+- Generated-workspace validation for 1.0.53.123 used Gradle 9.9.3 on Java 25;
+  the plugin wrapper and the generated-workspace wrapper both resolve the
+  official Gradle 9.9.3 distribution, and the network profile resolves the
+  Forge and Mojang repositories for each profile.
 - Client startup smoke tests through Forge mod loading, with no generated-mod
   crash in the latest run.
 

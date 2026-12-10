@@ -1,1 +1,3 @@
+apply from: new File(settingsDir, 'gradle/network-profile-settings.gradle')
+
 rootProject.name = 'generator-forge-1.12.2'

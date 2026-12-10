@@ -2,6 +2,8 @@ plugins {
     id 'java'
 }
 
+apply from: 'gradle/network-profile.gradle'
+
 group = 'net.litqa.mcreator.generator'
 version = pluginVersion
 

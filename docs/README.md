@@ -3,70 +3,41 @@
 # Forge 1.12.2 Generator for MCreator 2026.3
 
 MCreator generator plugin for Minecraft Forge 1.12.2, targeting MCreator 2026.3
-stable build `2026.3.48716` (`MCreator20263`). The plugin declares support for
-the complete `2026.3.x` line.
+stable build `2026.3.48716`. The plugin declares support for the complete
+`2026.3.x` line.
 
 | Property | Value |
 | --- | --- |
 | Plugin id | `generator-forge-1.12.2` |
 | Generator id | `forge-1.12.2` |
-| Plugin version | `2026.3-1.0.52.122-beta` |
+| Plugin version | `2026.3-1.0.53.123-beta` |
 | Minecraft / Forge | `1.12.2` / `14.23.5.2864` (declared compatible `2847`–`2864`) |
-| Gradle for generated mods | Gradle 9.9.2 + RetroFuturaGradle 2.0.6 |
+| Gradle for generated mods | Gradle 9.9.3 + RetroFuturaGradle 2.0.6 |
 | Java for generated Gradle / MCreator | 25 (bundled MCreator JDK) |
-| Java for plugin source build | 25 (Gradle 9.9.2 toolchain) |
+| Java for plugin source build | 25 (Gradle 9.9.3 toolchain) |
 | Java toolchain for the mod | 8 |
 | License | CC BY 4.0 (see `LICENSE`) |
 
-Current snapshot: `2026.3-1.0.52.122-beta`. This release targets MCreator 2026.3
-stable build `2026.3.48716`, supports the `2026.3.x` line, updates the plugin
-and generated-workspace Gradle wrappers to 9.9.2, and aligns the plugin
-metadata and license with the project data table. The generator itself remains
-`status: dev`; the target platform is stable, but the generator is not being
-declared stable in this round. It includes the generator
-foundation, creative tabs, items, recipes, blocks, plants, fluids, tools,
-armor, enchantments, attributes, item extensions, native loot tables, potion
-effects/items, procedures, dimensions, biomes, custom trees, portals/igniters,
-skyboxes, sounds, custom dimension terrain with caves/aquifers, five-range
-biome weight mapping, per-mod-relocated Mixin 0.7.11 worldgen injection,
-advancements, Java structure/feature worldgen, villager professions/trades,
-commands, functions, game rules, music discs, banner patterns, damage types,
-native procedure triggers, global workspace variables with persistent
-WorldSavedData/player-capability scopes, portable workspace conversion, and the
-1.12.2 procedure block baseline. The 1.0.35.102 runtime compatibility pass adds
-recursive nested-tag flattening, namespace-normalized Ore Dictionary lookups,
-1.13-to-1.12 texture aliases, sorted blockstate variant keys, context-aware
-loot-table loading and dedicated-server-safe proxy isolation. The 1.0.36.103
-interaction compatibility pass adds multi-box custom block collision boxes,
-block inventories with GUI binding, item on-use procedure hooks, a 1.12.2
-block-inventory bridge for inventory-consuming procedures, boxed-number procedure dependency
-casts, and safer item placement/teleport checks. The 1.0.37.104 stabilization
-pass adds itemless block-tag registration, flowing-fluid aliases, corrected GUI
-slot placement checks, non-full multi-box selection/collision, deterministic
-item on-use results, and mob-effect expiry guards that prevent the mob effect
-recursion or lingering. The 1.0.38.105 pass adds safe advancement lookups,
-suffixed crop-property resolution, and per-state custom collision boxes for
-integer block properties. The 1.0.39.106 pass correctly maps block
-`onTickUpdate` to `randomTick` when `tickRandomly` is enabled and no longer
-reschedules zero-rate update ticks every game tick. The 1.0.40.107 pass
-preserves tile-entity inventories through same-block state updates. The
-1.0.41.108 pass makes the command-based inventory read non-destructive. The
-1.0.42.109 pass replaces NeoForge item handler capabilities with the 1.12.2
-`IInventory` API and requests Forge 2864 for generated workspaces. The 1.0.49.116
-pass stops emitting tag JSON files, removes the mixin debug launch flag, and
-declares a 2847–2864 compatibility range in `mcmod.info`. The 1.0.50.118 pass
-relocates the embedded Mixin runtime to `org.spongepowered.<modid>` with Shadow
-9.2.2, so production jars do not share the global `org.spongepowered` namespace;
-the development jar keeps the original tweaker for `runClient`. The
-1.0.51.120/1.0.51.121 MCreator-stable-target passes change no generator
-templates. The 1.0.52.122 pass adds per-block luminance: fixed values from 0
-to 15 and numeric procedure-driven values, with the editor field exposed and
-state-aware light updates.
+The generator is published at `status: dev`. Supported element coverage:
+
+- generator foundation, creative tabs, items, recipes, blocks and block
+  entities, plants, fluids
+- armor, tools, shields, enchantments, attribute modifiers, item extensions,
+  native loot tables, potion effects and potion items
+- procedures and the 1.12.2 procedure block baseline
+- dimensions, biomes, custom trees, portals and igniters, skyboxes, sounds,
+  custom dimension terrain with caves and aquifers, biome weight mapping
+- per-mod-relocated Mixin 0.7.11 worldgen injection
+- advancements, Java structure and feature worldgen, villager professions and
+  trades, commands, functions, game rules, music discs, banner patterns,
+  damage types
+- global workspace variables with persistent `WorldSavedData` and
+  player-capability scopes, portable workspace conversion, per-block luminance
+  and collision boxes, block inventories with GUI binding
+
 The complete five-tier support matrix is in
-[SUPPORT-MATRIX.md](SUPPORT-MATRIX.md); trigger levels are in
-[TRIGGER-CLASSIFICATION.md](TRIGGER-CLASSIFICATION.md); known
-limitations and the migration rationale are in
-[MIGRATION-REPORT.md](MIGRATION-REPORT.md).
+[SUPPORT-MATRIX.md](SUPPORT-MATRIX.md) and the trigger levels are in
+[TRIGGER-CLASSIFICATION.md](TRIGGER-CLASSIFICATION.md).
 
 ## Why the build chain uses RetroFuturaGradle
 
@@ -78,8 +49,8 @@ and their daemon cannot run a Java 25 action class. This is the
 `Unsupported class file major version 69` failure reported when a workspace was
 built with the old ForgeGradle 2.3 / Gradle 4.10.3 wrapper.
 
-The generated mod therefore uses **RetroFuturaGradle 2.0.6** on **Gradle 9.9.2**.
-Gradle 9.9.2 runs on MCreator's Java 25 runtime and can host MCreator's
+The generated mod therefore uses **RetroFuturaGradle 2.0.6** on **Gradle 9.9.3**.
+Gradle 9.9.3 runs on MCreator's Java 25 runtime and can host MCreator's
 synchronization action. RetroFuturaGradle keeps the 1.12.2 build semantics
 (MCP snapshot `20171003`) and compiles/runs the mod with a **Java 8 toolchain**,
 so generated code remains Java 8 compatible. RetroFuturaGradle 2.0.6 pins the
@@ -90,7 +61,7 @@ use 2847; generated `mcmod.info` declares compatibility with both versions.
 
 No MCreator "Java home override" to a JDK 8 is required anymore. Leave the
 Gradle JVM at MCreator's bundled JDK (Java 25) or any JDK supported by
-Gradle 9.9.2.
+Gradle 9.9.3.
 
 Production packaging uses Shadow 9.2.2. The generated `build.gradle` keeps the
 development `jar` unrelocated for `runClient`, then produces a `shadowJar` that
@@ -338,7 +309,7 @@ files:
 1. **MCreator 2026.3 stable build 2026.3.48716** or any later `2026.3.x`
    build. The plugin lists both the exact target build and the `2026.3.x`
    major version.
-2. **JDK 25 toolchain** to compile the plugin. Gradle 9.9.2 itself can run on
+2. **JDK 25 toolchain** to compile the plugin. Gradle 9.9.3 itself can run on
    JDK 21+, so Gradle must be able to find a JDK 25 through toolchain
    auto-detection or `org.gradle.java.installations.paths`. If the JDK 25
    launcher misreports a sandboxed project directory as not writable, launch
@@ -347,13 +318,63 @@ files:
    Gradle detects a locally installed JDK 8 automatically. If none is found, the
    Foojay toolchain resolver configured in the generated `settings.gradle`
    provisions one into the Gradle user home.
-4. Gradle 9.9.2 from the official `services.gradle.org` distribution. The
+4. Gradle 9.9.3 from the official `services.gradle.org` distribution. The
    wrapper downloads it on first use and caches it in the workspace-local
-   Gradle user home. Generated workspaces use the same official URL.
+   Gradle user home. Generated workspaces use the same official URL. Where that
+   host is unreachable, the mirror profile described below redirects the
+   dependencies, not the distribution itself.
+
+## Network and repositories
+
+Both this project and every generated workspace pick their repositories from a
+network profile, so a build started on a restricted network does not sit on
+unreachable hosts:
+
+| Property | Value |
+| --- | --- |
+| Gradle property | `networkProfile` |
+| Environment variable | `MCREATOR_NETWORK_PROFILE` |
+| Accepted values | `auto`, `official`, `cn`, `ru` |
+| Default | `auto` |
+
+* `official` uses `repo.maven.apache.org`, `maven.minecraftforge.net`,
+  `repo.spongepowered.org` and the GTNH Nexus for the RetroFuturaGradle plugin.
+* `cn` puts the Aliyun, Tencent Cloud and Huawei Cloud mirrors in front and
+  rewrites the Forge and Mojang repositories that RetroFuturaGradle registers to
+  `https://bmclapi2.bangbang93.com/maven/`. The addresses that were replaced are
+  kept as trailing fallback repositories, so an artifact the mirror does not
+  carry is still found.
+* `ru` inserts the GitVerse mirror in front of the central repositories.
+* `auto` probes the official hosts first, then the mirror hosts, and uses the
+  first profile that answers. The result is cached for 30 minutes in
+  `caches/mcreator-network/profile.properties` inside the Gradle user home.
+
+The profile is resolved once in `settings.gradle` and reused for
+`pluginManagement` and for the project repositories, so both the plugin
+resolution and the dependency resolution follow the same decision. The build log
+starts with one line that names the profile and how it was obtained:
+
+```text
+[network] profile=cn (probed)
+```
+
+`probed`, `cached`, `default` and `forced` say whether the value came from a
+probe, from the cache file, from the built-in default or from an explicit
+property. Pass the property on the command line to override the decision for a
+single build:
+
+```bat
+gradlew.bat build -PnetworkProfile=cn
+```
+
+The same property can be pinned in `gradle.properties`. Generated workspaces
+ship the identical two scripts in their own `gradle` folder, so a workspace can
+also be built with `-PnetworkProfile=cn` or `-PnetworkProfile=official` without
+editing any file.
 
 ## Build the plugin
 
-The wrapper downloads Gradle 9.9.2 from the official distribution URL on first
+The wrapper downloads Gradle 9.9.3 from the official distribution URL on first
 use and keeps its caches inside the project:
 
 ```bat
@@ -380,7 +401,7 @@ The build does not copy the archive anywhere. Copy the generated
 restart MCreator:
 
 ```text
-<MCreator installation>/plugins/
+{apps_root}/{mcreator_app_folder}/plugins/{plugin_id}.zip
 ```
 
 or the user plugins folder:
@@ -398,7 +419,7 @@ precedence over resources of the same generator name shipped by other plugins.
    **Forge for 1.12.2 (14.23.5.2864)**; existing 2847 development caches remain
    usable because the generated mod accepts both versions.
 2. Keep MCreator's Gradle Java home override at the default Java 25 runtime (do
-   not point it to JDK 8; Gradle 9.9.2 requires Java 17+). The Java 8 toolchain is
+   not point it to JDK 8; Gradle 9.9.3 requires Java 17+). The Java 8 toolchain is
    handled by Gradle/RetroFuturaGradle.
 3. Build the generated project with MCreator or from the workspace folder with
    `gradlew.bat build`.
@@ -412,7 +433,7 @@ the new workspace base before retrying.
 - `gradlew` / `gradlew.bat` of this project and of the generated workspace set
   `GRADLE_USER_HOME` to `<project>/caches/gradle` when the variable is not
   already defined.
-- `gradle-wrapper.properties` points to the official Gradle 9.9.2 distribution;
+- `gradle-wrapper.properties` points to the official Gradle 9.9.3 distribution;
   the first build downloads it into the workspace-local Gradle user home.
 - RetroFuturaGradle stores MCP, Forge userdev, vanilla jars, assets and the
   decompiled cache inside the Gradle user home, which is the workspace-local
@@ -420,8 +441,7 @@ the new workspace base before retrying.
 - MCreator's Tooling API removes `GRADLE_USER_HOME` from the child environment
   and does not expose a generator-level cache setting. Caches produced by a
   Gradle build started by MCreator itself are therefore controlled by MCreator,
-  not by this generator. Use the project wrapper for strict local caching; see
-  `MIGRATION-REPORT.md`.
+  not by this generator. Use the project wrapper for strict local caching.
 
 ## Project layout
 
@@ -432,7 +452,6 @@ plugin-branch-2026.3/
   LICENSE, CHANGELOG.md
   docs/
     README.md
-    MIGRATION-REPORT.md
     SUPPORT-MATRIX.md
     THIRD-PARTY-NOTICES.md
     TRIGGER-CLASSIFICATION.md
@@ -457,7 +476,7 @@ plugin-branch-2026.3/
 The generator validator checks YAML structure, mappings and FreeMarker syntax
 before packaging. Representative block, item, entity, GUI, dimension, biome,
 procedure and Mixin templates are rendered with mock data and compiled against
-1.12.2. The generated-workspace chain is built with Gradle 9.9.2 on Java 25.
+1.12.2. The generated-workspace chain is built with Gradle 9.9.3 on Java 25.
 
 Machine-specific build artifacts and installation paths are not part of the
 source tree. The distributable archive is written to

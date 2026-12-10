@@ -4,6 +4,11 @@ plugins {
     id 'com.gradleup.shadow' version '9.2.2'
 }
 
+// Declares the repositories for the selected network profile and, under the cn
+// profile, redirects the Forge and Mojang libraries repositories that
+// RetroFuturaGradle registers to the BMCLAPI mirror.
+apply from: 'gradle/network-profile.gradle'
+
 def modId = 'modid'
 try {
     def mcmodInfo = new groovy.json.JsonSlurper().parse(file('src/main/resources/mcmod.info'))
@@ -40,17 +45,8 @@ minecraft {
     javaCompatibilityVersion = 8
 }
 
-repositories {
-    mavenCentral()
-    maven {
-        name = 'MinecraftForge'
-        url = uri('https://maven.minecraftforge.net/')
-    }
-    maven {
-        name = 'SpongePowered'
-        url = uri('https://repo.spongepowered.org/maven')
-    }
-}
+// The dependency, Forge and Sponge repositories are declared by
+// gradle/network-profile.gradle so the network profile can select mirrors.
 
 configurations {
     embed
