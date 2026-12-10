@@ -364,7 +364,7 @@ property. Pass the property on the command line to override the decision for a
 single build:
 
 ```bat
-gradlew.bat build -PnetworkProfile=cn
+gradlew.bat build -PnetworkProfile=cn -g "caches/gradle-user-home"
 ```
 
 The same property can be pinned in `gradle.properties`. Generated workspaces
@@ -375,10 +375,11 @@ editing any file.
 ## Build the plugin
 
 The wrapper downloads Gradle 9.9.3 from the official distribution URL on first
-use and keeps its caches inside the project:
+use. Passing `-g` keeps the Gradle user home and every downloaded artifact
+inside the project:
 
 ```bat
-gradlew.bat build
+gradlew.bat build -g "caches/gradle-user-home"
 ```
 
 The build runs the generator validator before `assemble`. The plugin archive is
@@ -391,7 +392,7 @@ build/dist/generator-forge-1.12.2.zip
 Run only the static generator validation with:
 
 ```bat
-gradlew.bat validateGenerator
+gradlew.bat validateGenerator -g "caches/gradle-user-home"
 ```
 
 ## Install
@@ -422,7 +423,7 @@ precedence over resources of the same generator name shipped by other plugins.
    not point it to JDK 8; Gradle 9.9.3 requires Java 17+). The Java 8 toolchain is
    handled by Gradle/RetroFuturaGradle.
 3. Build the generated project with MCreator or from the workspace folder with
-   `gradlew.bat build`.
+   `gradlew.bat build -g "caches/gradle-user-home"`.
 
 If a workspace was created with an older plugin build, recreate it or replace
 its `build.gradle`, `settings.gradle`, `gradle.properties` and wrapper files with
@@ -430,14 +431,15 @@ the new workspace base before retrying.
 
 ## Local cache policy
 
-- `gradlew` / `gradlew.bat` of this project and of the generated workspace set
-  `GRADLE_USER_HOME` to `<project>/caches/gradle` when the variable is not
-  already defined.
+- The wrapper itself keeps the default Gradle user home. Builds that must stay
+  inside the project pass `-g "<workspace>/caches/gradle-user-home"` or export
+  `GRADLE_USER_HOME` to that folder before running `gradlew`. Build commands in
+  this README use the explicit `-g` form.
 - `gradle-wrapper.properties` points to the official Gradle 9.9.3 distribution;
-  the first build downloads it into the workspace-local Gradle user home.
+  the first build downloads it into the Gradle user home in use.
 - RetroFuturaGradle stores MCP, Forge userdev, vanilla jars, assets and the
   decompiled cache inside the Gradle user home, which is the workspace-local
-  `caches/gradle` folder when the wrapper is used.
+  `caches/gradle-user-home` folder when a build uses the `-g` form above.
 - MCreator's Tooling API removes `GRADLE_USER_HOME` from the child environment
   and does not expose a generator-level cache setting. Caches produced by a
   Gradle build started by MCreator itself are therefore controlled by MCreator,
